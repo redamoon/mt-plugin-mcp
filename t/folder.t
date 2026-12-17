@@ -240,6 +240,9 @@ sub _seed_category_in_folder_store {
         MTMCP::Tools::Folder::update($app, { folder_id => 1, parent_id => 2 });
     };
     ok(!$got, '子孫を親にはできない');
+    _seed_folder(id => 3, label => 'Grandchild', basename => 'gc', parent => 2);
+    eval { MTMCP::Tools::Folder::update($app, { folder_id => 1, parent_id => 3 }) };
+    like($@, qr/子孫/, '孫への移動で3フォルダの循環を作れない');
 }
 
 {
