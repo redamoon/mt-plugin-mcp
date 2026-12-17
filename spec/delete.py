@@ -1,5 +1,7 @@
 """Check the deletion contract for an arbitrary stored row."""
-from z3 import And, Bool, Consts, EnumSort, Ints, Not, Or, Solver, sat, unsat
+from z3 import And, Bool, Consts, EnumSort, Ints, Not, Or, sat, unsat
+
+from verify_checks import check
 
 kind, (entry, page) = EnumSort("Kind", ["Entry", "Page"])
 row_kind, tool_kind = Consts("row_kind tool_kind", kind)
@@ -9,16 +11,6 @@ authorized = Bool("authorized")
 
 # A row is removed if the request passes these guards.
 removed = And(confirmed, authorized, row_id == target_id, row_kind == tool_kind)
-
-
-def check(name, condition, expected):
-    solver = Solver()
-    solver.add(condition)
-    result = solver.check()
-    print(f"{name}: {result} (expected {expected})")
-    if result == sat:
-        print(solver.model())
-    return result == expected
 
 
 checks = [

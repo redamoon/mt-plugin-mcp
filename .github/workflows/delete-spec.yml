@@ -1,4 +1,4 @@
-name: MCP deletion contract
+name: MCP specification checks
 on: [pull_request, push, workflow_dispatch]
 permissions:
   contents: read
@@ -11,6 +11,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r spec/requirements.txt
-      - run: python spec/delete.py
+      - run: python tools/verify_spec.py
       - run: sudo apt-get update -qq && sudo apt-get install -y libjson-perl
-      - run: prove -I plugins/MTMCP/lib -I t/lib t/entry_class_filter.t t/page.t t/require_confirm.t
+      - run: prove -I plugins/MTMCP/lib -I t/lib t/entry_class_filter.t t/page.t t/require_confirm.t t/folder.t
